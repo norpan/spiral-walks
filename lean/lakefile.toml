@@ -39,3 +39,7 @@ precompileModules = true
 [[lean_lib]]
 name = "Trap"
 roots = ["TrapStatement", "Trap"]
+
+[[lean_lib]]
+name = "Squirrel"
+roots = ["SquirrelStatement", "Squirrel"]

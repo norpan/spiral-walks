@@ -6,7 +6,7 @@ about each open piece.
 
 Every proof named here is checked by Lean 4 (version 4.36.0, no other library). The Lean project is
 [`lean/`](../lean/); `lake build Falafel Leaper Straight Fortress Trap` in that folder
-checks all of it (`lake build SpiderSide` checks the partial result for the Spider in Section 4). A reader only has to trust six short statement files, which are linked below, the
+checks all of it (`lake build SpiderSide Squirrel` checks the partial results for the Spider and the Squirrel in Section 4). A reader only has to trust six short statement files, which are linked below, the
 general notions they use (`Basic.lean`, 46 lines: absolute value, even, odd, sets and a few more), and
 for two of the trapped pieces also the Lean compiler (Section 3).
 
@@ -163,14 +163,19 @@ as stated); *checked* means checked by program on the real walk up to a bound; *
 
 **Squirrel (D + A + N, the 16 squares at distance exactly 2).**
 
-- *Proved by hand* (no reader outside the project, not in Lean). Eight lemmas that use only the rule. The main
-  ones: a trap away from corners is entered from one fixed square, so the step into it has one of four sizes.
-  Call it an *outer-before-inner event* when the Squirrel lands 2 rings above an unvisited square of its
-  line, and say the event is *repaired* when the next move goes to that square. A trap needs an earlier event
-  that was not repaired, and if every event is repaired, the Squirrel is never trapped and no square is ever
-  cut off. The lemma that rules out traps on 16 squares near the corners of every ring is
-  checked by program on rings 8 to 120, with an argument for larger rings.
-- *Open.* The repair conjecture: every outer-before-inner event is repaired. With the lemmas it would prove
+- *Proved in Lean* ([`SquirrelStatement.lean`](../lean/SquirrelStatement.lean), [`Squirrel/`](../lean/Squirrel/);
+  4 Dec 2026, standard axioms, no computation). Call it an *outer-before-inner event* when the Squirrel lands
+  2 rings above an unvisited square of its line, and say the event is *repaired* when the next move goes to
+  that square. A trap needs an earlier event that was not repaired: no neighbour of the square 2 rings out and
+  2 squares counter-clockwise of the trap square is numbered below the trap square, so the trap cannot be
+  entered from directly outside, and the earlier visit there was an unrepaired event. If every event is
+  repaired, the Squirrel is never trapped and no square is ever cut off. This holds at every square, corners
+  included.
+- *Proved by hand* (no reader outside the project). More about the shape of a trap: away from corners it is
+  entered from one fixed square, so the step into it has one of four sizes, and 16 squares near the corners
+  of every ring can never be traps (checked by program on rings 8 to 120, with an argument for larger rings).
+  The Lean proof does not need these.
+- *Open.* The repair conjecture: every outer-before-inner event is repaired. With the Lean result it would prove
   that the walk never ends. It would not prove that every number appears.
 - *Observed* (3.61x10^13 steps). 5,449,710 events, all repaired, in five kinds. 18,750 arrivals with only 2
   free moves, in seven kinds; none with 1 or 0. 63 gaps of 3 rings, none of 4. Of the 5,449,773 holes below a

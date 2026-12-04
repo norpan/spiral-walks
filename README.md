@@ -31,7 +31,7 @@ Three kinds of claim are kept apart: proved, checked by program up to a bound, a
 | A+N | A398779 | trapped at step 59,677 | Known. Proved in Lean 4. `lean/Trap/` |
 | D+N | A398965 | trapped at step 253,925,076 | Known. Proved in Lean 4 with `native_decide`: a program proved correct in Lean, run as compiled code. `lean/Trap/` |
 | F+A+N | A399167 | trapped at step 256,730,882 on square 267,545,105 | Proved in Lean 4 with `native_decide`, as for D+N. Proposed as a comment on the OEIS entry on 23 Nov 2026. |
-| D+A+N (Squirrel) | A399315 | open | No trap in 3.61×10¹³ steps (observed; run still going). |
+| D+A+N (Squirrel) | A399315 | open | No trap in 3.61×10¹³ steps (observed; run still going). Proved in Lean 4: a trap needs an earlier outer-before-inner event that was not repaired, so the repair conjecture would give that the walk never ends. `lean/Squirrel/` |
 | F+D+N | A398194 | open | No trap in 2.10×10¹³ steps (observed; run stopped). |
 | F+D+A+N | A396103 | open | No trap in 2.20×10¹³ steps (observed; run stopped). A side lemma (no trap on a straight side while an invariant holds) is proved in Lean with `native_decide`, `lean/SpiderSide/`. |
 
@@ -41,7 +41,7 @@ for each open piece.
 
 ## The Lean proofs
 
-`lean/` is one Lake project with eight libraries, on Lean v4.36.0 alone: it uses no library, not
+`lean/` is one Lake project with nine libraries, on Lean v4.36.0 alone: it uses no library, not
 even Mathlib.
 Its `README.md` says how to build it and how the proofs go.
 
@@ -66,6 +66,11 @@ The build checks the rest. There is no `sorry`. The theorems depend only on the 
 `Classical.choice` and `Quot.sound`, with one exception: the traps of D+N and F+A+N take
 2.5×10⁸ moves, too many for the Lean kernel, so there the walk is run as compiled code
 (`native_decide`). For these two one also has to trust the Lean compiler.
+
+`lean/SquirrelStatement.lean` (78 lines) states the Squirrel's reduction: a trap needs an
+unrepaired outer-before-inner event, and the repair conjecture (a definition, not a claim) would
+give that the walk never ends and that no square is cut off. Standard axioms, no computation.
+Martin approved the statement on 4 Dec 2026.
 
 The Spider's side lemma (`lean/SpiderSideStatement.lean`, `lean/SpiderSide/`) is a partial result, not
 one of the results above. It also uses `native_decide` (117,843,251 cases). Martin approved its

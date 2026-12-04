@@ -111,6 +111,7 @@ Install Lean through [elan](https://github.com/leanprover/elan). Then, in this f
 ```
 lake build Falafel Leaper Straight Fortress Trap
 lake build SpiderSide spidercheck     # the Spider's side lemma, see SpiderSide/README.md
+lake build Squirrel                   # the Squirrel's reduction to the repair conjecture
 ```
 
 `lean-toolchain` fixes Lean v4.36.0. Nothing else is fetched: the project has no dependencies.
@@ -269,6 +270,28 @@ side, an invariant on the lines is kept by every step and the Spider is not trap
 Statement: `SpiderSideStatement.lean`, 63 lines, approved by Martin on 4 Dec 2026. The check of
 117,843,251 cases runs as compiled code (`native_decide`, two extra axioms). Read
 `SpiderSide/README.md`.
+
+## The Squirrel: a trap needs an unrepaired event
+
+A library `Squirrel`. Build it with `lake build Squirrel` (8 s from clean). Whether the Squirrel
+(D+A+N, OEIS A399315) is ever trapped is open; this proves the reduction to the repair conjecture.
+
+- **Statement:** `SquirrelStatement.lean`, 78 lines, approved by Martin on 4 Dec 2026. It defines
+  the moves, the inner square (as in `programs/squirrel_frontier.c`, function `psi`), an
+  outer-before-inner event, the repair conjecture (a definition, not a claim), and three claims.
+- **Theorems** (`Squirrel/Theorems.lean`): `trap_needs_unrepaired_event` (a trapped run has an
+  earlier event at the square 2 rings straight out of the trap square, not repaired),
+  `repair_gives_never_trapped`, `repair_gives_no_square_cut_off`.
+- **Axioms:** `propext`, `Classical.choice`, `Quot.sound`. No `sorry`, no `native_decide`, no
+  computation. Every square of every ring, corners included.
+- **How the proof goes.** Let p be the trap square, `outer p` the square 2 rings straight out and
+  `entry p` the square 2 rings out and 2 squares counter-clockwise (`Squirrel/Geometry.lean`).
+  The one inequality, `entry_low`: every square one move from `entry p` has a number at least
+  that of p. If the Squirrel entered p from `outer p`, then from `entry p`, visited earlier, it
+  moved to a square numbered below p, which is impossible. So it stood on `outer p` earlier and
+  did not move to p: an unrepaired event (`Squirrel/Main.lean`). A run of every length then exists
+  under the conjecture, the runs agree, so they make an infinite walk; and a square cut off would
+  make the square outside it an event whose repair traps the Squirrel.
 
 ## Without Mathlib (28 Nov 2026)
 
