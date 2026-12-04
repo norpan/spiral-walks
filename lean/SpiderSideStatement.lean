@@ -1,5 +1,5 @@
 /-
-The side lemma of the Spider (N+D+F+A, OEIS A396103), on a straight side.  DRAFT of 24 Nov 2026.
+The side lemma of the Spider (N+D+F+A, OEIS A396103), on a straight side.
 
 Model. Lines are numbered by integers along the side, clockwise positive. Rings are integers, outward
 positive. A line is (h, s): the rings below h are visited, ring h is not, ring h+1 is visited iff s,

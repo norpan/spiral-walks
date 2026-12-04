@@ -9,9 +9,8 @@ Lean v4.36.0 alone, in the same Lake project as the other proofs. Made 24 to 25 
 
 ## Status of the statement
 
-`SpiderSideStatement.lean` (63 lines, md5 `b2cb881c398ecbd733c925a27281e4b5`). Martin approved
-this text on 4 Dec 2026; its header comment still calls it a draft of 24 Nov 2026. Nobody else has
-reviewed it.
+`SpiderSideStatement.lean` (63 lines, md5 `6e865a1b49e65580f10caa7bee678984`). Martin approved
+it on 4 Dec 2026. Nobody else has reviewed it.
 
 ## What is proved
 
