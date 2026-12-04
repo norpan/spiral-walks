@@ -110,6 +110,7 @@ Install Lean through [elan](https://github.com/leanprover/elan). Then, in this f
 
 ```
 lake build Falafel Leaper Straight Fortress Trap
+lake build SpiderSide spidercheck     # the Spider's side lemma, see SpiderSide/README.md
 ```
 
 `lean-toolchain` fixes Lean v4.36.0. Nothing else is fetched: the project has no dependencies.
@@ -260,6 +261,14 @@ proofs). Build with `lake build Trap`: 9 min 39 s wall and 15 GB of memory at th
   for the run. `native_decide` uses compiled code only when built by `lake build`.
 - No `sorry`.
 
+## The Spider's side lemma
+
+Two more libraries, `SpiderCheck` (a program, compiled) and `SpiderSide` (the proofs), and an
+executable `spidercheck`. They prove a partial result for the Spider (F+D+A+N, open): on a straight
+side, an invariant on the lines is kept by every step and the Spider is not trapped while it holds.
+Statement: `SpiderSideStatement.lean`, 63 lines, approved by Martin on 4 Dec 2026. The check of
+117,843,251 cases runs as compiled code (`native_decide`, two extra axioms). Read
+`SpiderSide/README.md`.
 
 ## Without Mathlib (28 Nov 2026)
 

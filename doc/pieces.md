@@ -6,7 +6,7 @@ about each open piece.
 
 Every proof named here is checked by Lean 4 (version 4.36.0, no other library). The Lean project is
 [`lean/`](../lean/); `lake build Falafel Leaper Straight Fortress Trap` in that folder
-checks all of it. A reader only has to trust six short statement files, which are linked below, the
+checks all of it (`lake build SpiderSide` checks the partial result for the Spider in Section 4). A reader only has to trust six short statement files, which are linked below, the
 general notions they use (`Basic.lean`, 46 lines: absolute value, even, odd, sets and a few more), and
 for two of the trapped pieces also the Lean compiler (Section 3).
 
@@ -200,7 +200,7 @@ as stated); *checked* means checked by program on the real walk up to a bound; *
 
 **Spider (F + D + A + N, 20 moves).**
 
-- *Proved in Lean* (not part of this repository; nobody outside the project has read the statement). (1) On a
+- *Proved in Lean* ([`SpiderSideStatement.lean`](../lean/SpiderSideStatement.lean), [`SpiderSide/`](../lean/SpiderSide/); statement approved by Martin on 4 Dec 2026, nobody else has read it). (1) On a
   straight side, a visit that leaves a gap of 0 or 1 keeps the line form and leaves a move free, so a trap
   needs an earlier gap of 2 or more. Standard axioms. (2) A side lemma: if the 17 lines round the Spider form
   one of 17,715,362 windows and the lines further away form one of 1,102 patterns of 7 lines, then the

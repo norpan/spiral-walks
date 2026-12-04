@@ -33,7 +33,7 @@ Three kinds of claim are kept apart: proved, checked by program up to a bound, a
 | F+A+N | A399167 | trapped at step 256,730,882 on square 267,545,105 | Proved in Lean 4 with `native_decide`, as for D+N. Proposed as a comment on the OEIS entry on 23 Nov 2026. |
 | D+A+N (Squirrel) | A399315 | open | No trap in 3.61×10¹³ steps (observed; run still going). |
 | F+D+N | A398194 | open | No trap in 2.10×10¹³ steps (observed; run stopped). |
-| F+D+A+N | A396103 | open | No trap in 2.20×10¹³ steps (observed; run stopped). |
+| F+D+A+N | A396103 | open | No trap in 2.20×10¹³ steps (observed; run stopped). A side lemma (no trap on a straight side while an invariant holds) is proved in Lean with `native_decide`, `lean/SpiderSide/`. |
 
 The figures for the three open pieces are of 28 Nov 2026 (the F+D+N and F+D+A+N runs as they stood when
 stopped on 26 Nov 2026). `doc/pieces.md` has them in full, and says what is proved, checked and observed
@@ -41,7 +41,7 @@ for each open piece.
 
 ## The Lean proofs
 
-`lean/` is one Lake project with six libraries, on Lean v4.36.0 alone: it uses no library, not
+`lean/` is one Lake project with eight libraries, on Lean v4.36.0 alone: it uses no library, not
 even Mathlib.
 Its `README.md` says how to build it and how the proofs go.
 
@@ -66,6 +66,11 @@ The build checks the rest. There is no `sorry`. The theorems depend only on the 
 `Classical.choice` and `Quot.sound`, with one exception: the traps of D+N and F+A+N take
 2.5×10⁸ moves, too many for the Lean kernel, so there the walk is run as compiled code
 (`native_decide`). For these two one also has to trust the Lean compiler.
+
+The Spider's side lemma (`lean/SpiderSideStatement.lean`, `lean/SpiderSide/`) is a partial result, not
+one of the results above. It also uses `native_decide` (117,843,251 cases). Martin approved its
+statement on 4 Dec 2026. `spider-proof/cert/` holds its certificate with an
+independent checker in C.
 
 ## Programs
 

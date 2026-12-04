@@ -21,6 +21,18 @@ name = "Fortress"
 roots = ["FortressStatement", "Fortress"]
 
 [[lean_lib]]
+name = "SpiderCheck"
+precompileModules = true
+
+[[lean_lib]]
+name = "SpiderSide"
+roots = ["SpiderSideStatement", "SpiderSide"]
+
+[[lean_exe]]
+name = "spidercheck"
+root = "SpiderCheckMain"
+
+[[lean_lib]]
 name = "TrapCheck"
 precompileModules = true
 
